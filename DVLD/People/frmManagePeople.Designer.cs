@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             lblManagePeopleHeader = new Label();
             dgvListPeople = new DataGridView();
             cmsPeople = new ContextMenuStrip(components);
@@ -70,30 +70,30 @@
             dgvListPeople.AllowUserToAddRows = false;
             dgvListPeople.AllowUserToDeleteRows = false;
             dgvListPeople.AllowUserToOrderColumns = true;
-            dataGridViewCellStyle1.BackColor = Color.AliceBlue;
-            dataGridViewCellStyle1.ForeColor = SystemColors.ActiveCaptionText;
-            dgvListPeople.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.BackColor = Color.AliceBlue;
+            dataGridViewCellStyle4.ForeColor = SystemColors.ActiveCaptionText;
+            dgvListPeople.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvListPeople.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvListPeople.BackgroundColor = Color.White;
             dgvListPeople.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.CornflowerBlue;
-            dataGridViewCellStyle2.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvListPeople.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.CornflowerBlue;
+            dataGridViewCellStyle5.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvListPeople.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvListPeople.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvListPeople.ContextMenuStrip = cmsPeople;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = Color.LightSteelBlue;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvListPeople.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Window;
+            dataGridViewCellStyle6.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle6.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = Color.LightSteelBlue;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvListPeople.DefaultCellStyle = dataGridViewCellStyle6;
             dgvListPeople.EnableHeadersVisualStyles = false;
             dgvListPeople.GridColor = SystemColors.ActiveCaptionText;
             dgvListPeople.Location = new Point(10, 138);
@@ -169,6 +169,7 @@
             // 
             // cbFilter
             // 
+            cbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cbFilter.FormattingEnabled = true;
             cbFilter.Items.AddRange(new object[] { "None", "Person ID", "National NO.", "First Name", "Second Name", "Third Name", "Last Name", "Country", "Gender", "Phone", "Email" });
             cbFilter.Location = new Point(117, 106);
@@ -189,7 +190,7 @@
             // 
             // btnAddNewPerson
             // 
-            btnAddNewPerson.BackgroundImage = Properties.Resources.add_person;
+            btnAddNewPerson.BackgroundImage = Properties.Resources.add_user_1;
             btnAddNewPerson.BackgroundImageLayout = ImageLayout.Zoom;
             btnAddNewPerson.FlatStyle = FlatStyle.Flat;
             btnAddNewPerson.Location = new Point(1221, 100);
