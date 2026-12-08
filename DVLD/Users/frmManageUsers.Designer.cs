@@ -42,12 +42,13 @@
             tsmiAddNewUser = new ToolStripMenuItem();
             tsmiEdit = new ToolStripMenuItem();
             tsmiDelete = new ToolStripMenuItem();
-            changePasswordToolStripMenuItem = new ToolStripMenuItem();
+            tsmiChangePassword = new ToolStripMenuItem();
             lblTotalRecordsResult = new Label();
             lblTotalRecords = new Label();
             pictureBox2 = new PictureBox();
             btnClose = new Button();
             btnAddNewUser = new Button();
+            cbIsActive = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvListUsers).BeginInit();
             cmsUsers.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -84,6 +85,8 @@
             txtFilterBy.Size = new Size(177, 21);
             txtFilterBy.TabIndex = 41;
             txtFilterBy.Visible = false;
+            txtFilterBy.TextChanged += txtFilterBy_TextChanged;
+            txtFilterBy.KeyPress += txtFilterBy_KeyPress;
             // 
             // cbFilter
             // 
@@ -95,6 +98,7 @@
             cbFilter.Name = "cbFilter";
             cbFilter.Size = new Size(161, 26);
             cbFilter.TabIndex = 40;
+            cbFilter.SelectedIndexChanged += cbFilter_SelectedIndexChanged;
             // 
             // dgvListUsers
             // 
@@ -142,10 +146,9 @@
             // 
             cmsUsers.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmsUsers.ImageScalingSize = new Size(30, 30);
-            cmsUsers.Items.AddRange(new ToolStripItem[] { tsmiShowDetails, tsmiAddNewUser, tsmiEdit, tsmiDelete, changePasswordToolStripMenuItem });
+            cmsUsers.Items.AddRange(new ToolStripItem[] { tsmiShowDetails, tsmiAddNewUser, tsmiEdit, tsmiDelete, tsmiChangePassword });
             cmsUsers.Name = "cmsPeople";
             cmsUsers.Size = new Size(199, 184);
-            cmsUsers.Opening += cmsUsers_Opening;
             // 
             // tsmiShowDetails
             // 
@@ -175,12 +178,12 @@
             tsmiDelete.Size = new Size(198, 36);
             tsmiDelete.Text = "Delete";
             // 
-            // changePasswordToolStripMenuItem
+            // tsmiChangePassword
             // 
-            changePasswordToolStripMenuItem.Image = Properties.Resources.password;
-            changePasswordToolStripMenuItem.Name = "changePasswordToolStripMenuItem";
-            changePasswordToolStripMenuItem.Size = new Size(198, 36);
-            changePasswordToolStripMenuItem.Text = "Change Password";
+            tsmiChangePassword.Image = Properties.Resources.password;
+            tsmiChangePassword.Name = "tsmiChangePassword";
+            tsmiChangePassword.Size = new Size(198, 36);
+            tsmiChangePassword.Text = "Change Password";
             // 
             // lblTotalRecordsResult
             // 
@@ -236,6 +239,19 @@
             btnAddNewUser.TabIndex = 47;
             btnAddNewUser.UseVisualStyleBackColor = true;
             // 
+            // cbIsActive
+            // 
+            cbIsActive.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbIsActive.Font = new Font("Microsoft Sans Serif", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbIsActive.FormattingEnabled = true;
+            cbIsActive.Items.AddRange(new object[] { "All", "Yes", "No" });
+            cbIsActive.Location = new Point(303, 106);
+            cbIsActive.Name = "cbIsActive";
+            cbIsActive.Size = new Size(110, 26);
+            cbIsActive.TabIndex = 48;
+            cbIsActive.Visible = false;
+            cbIsActive.SelectedIndexChanged += cbIsActive_SelectedIndexChanged;
+            // 
             // frmManageUsers
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -243,6 +259,7 @@
             BackColor = SystemColors.Window;
             CancelButton = btnClose;
             ClientSize = new Size(1296, 622);
+            Controls.Add(cbIsActive);
             Controls.Add(btnAddNewUser);
             Controls.Add(pictureBox2);
             Controls.Add(btnClose);
@@ -283,6 +300,7 @@
         private ToolStripMenuItem tsmiAddNewUser;
         private ToolStripMenuItem tsmiEdit;
         private ToolStripMenuItem tsmiDelete;
-        private ToolStripMenuItem changePasswordToolStripMenuItem;
+        private ToolStripMenuItem tsmiChangePassword;
+        private ComboBox cbIsActive;
     }
 }

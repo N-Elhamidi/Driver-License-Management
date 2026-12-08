@@ -221,6 +221,7 @@
             tsmiUsers.Name = "tsmiUsers";
             tsmiUsers.Size = new Size(95, 36);
             tsmiUsers.Text = "Users";
+            tsmiUsers.Click += tsmiUsers_Click;
             // 
             // tsmiAccountSettings
             // 
