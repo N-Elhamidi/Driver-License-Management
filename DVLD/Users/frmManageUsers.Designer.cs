@@ -177,6 +177,7 @@
             tsmiDelete.Name = "tsmiDelete";
             tsmiDelete.Size = new Size(198, 36);
             tsmiDelete.Text = "Delete";
+            tsmiDelete.Click += tsmiDelete_Click;
             // 
             // tsmiChangePassword
             // 
@@ -227,6 +228,7 @@
             btnClose.TabIndex = 45;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // btnAddNewUser
             // 

@@ -28,20 +28,22 @@ namespace DVLD.Users
             _dtUsers = clsUser.GetAllUsers();
             dgvListUsers.DataSource = _dtUsers;
 
+            if (dgvListUsers.Columns.Count > 0)
+            {
+                dgvListUsers.Columns["UserID"].Width = 120;
+                dgvListUsers.Columns["UserID"].HeaderText = "User ID";
 
-            dgvListUsers.Columns["UserID"].Width = 120;
-            dgvListUsers.Columns["UserID"].HeaderText = "User ID";
+                dgvListUsers.Columns["PersonID"].Width = 120;
+                dgvListUsers.Columns["PersonID"].HeaderText = "Person ID";
 
-            dgvListUsers.Columns["PersonID"].Width = 120;
-            dgvListUsers.Columns["PersonID"].HeaderText = "Person ID";
+                dgvListUsers.Columns["Username"].Width = 190;
 
-            dgvListUsers.Columns["Username"].Width = 190;
+                dgvListUsers.Columns["FullName"].Width = 300;
+                dgvListUsers.Columns["FullName"].HeaderText = "Full Name";
 
-            dgvListUsers.Columns["FullName"].Width = 300;
-            dgvListUsers.Columns["FullName"].HeaderText = "Full Name";
-
-            dgvListUsers.Columns["IsActive"].Width = 80;
-            dgvListUsers.Columns["IsActive"].HeaderText = "Is Active";
+                dgvListUsers.Columns["IsActive"].Width = 80;
+                dgvListUsers.Columns["IsActive"].HeaderText = "Is Active";
+            }
 
             cbFilter.SelectedIndex = 0;
 
@@ -51,6 +53,7 @@ namespace DVLD.Users
 
             lblTotalRecordsResult.Text = dgvListUsers.RowCount.ToString();
         }
+
 
         private void cbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -151,6 +154,33 @@ namespace DVLD.Users
                     break;
             }
             lblTotalRecordsResult.Text = dgvListUsers.Rows.Count.ToString();
+        }
+
+        private void tsmiDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvListUsers.CurrentRow != null)
+            {
+                int UserID = Convert.ToInt32(dgvListUsers.CurrentRow.Cells["UserID"].Value);
+
+                if (MessageBox.Show("Are you sure you want to delete User with User ID: " + UserID, "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+                {
+                    if (clsUser.DeleteUser(UserID))
+                    {
+                        MessageBox.Show("User deleted successfully.", "Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        _SetDataView();
+                    }
+                    else
+                    {
+                        MessageBox.Show("User not deleted because it has data linked to it.", "Fail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+
+            }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
