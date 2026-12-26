@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.People;
+using DVLD_Business;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -181,6 +182,17 @@ namespace DVLD.Users
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void tsmiShowDetails_Click(object sender, EventArgs e)
+        {
+
+            if(dgvListUsers.CurrentRow != null)
+            {
+                frmUserInfo frm = new frmUserInfo(Convert.ToInt32(dgvListUsers.CurrentRow.Cells[0].Value));
+                frm.ShowDialog();
+                _SetDataView();
+            }
         }
     }
 }
