@@ -27,23 +27,27 @@ namespace DVLD.Users.Controls
             lblUserIDResult.Text = "N/A";
         }
 
-        public bool LoadUserData(int UserID)
+        public bool LoadUserData(clsUser User)
         {
-            _CurrentUser = clsUser.FindUser(UserID);
+            _CurrentUser = User;
 
-            if(_CurrentUser==null)
+            if (_CurrentUser == null)
             {
                 _ResetValues();
                 return false;
             }
-            else
-            {
-                ctrlPersonInformation1.LoadPersonData(_CurrentUser.PersonID);
-                lblUserIDResult.Text = _CurrentUser.UserID.ToString();
-                lblUsernameResult.Text = _CurrentUser.Username;
-                lblIsActiveResult.Text = (_CurrentUser.IsActive ? "Yes" : "No");
-            }
+
+            ctrlPersonInformation1.LoadPersonData(_CurrentUser.PersonID);
+            lblUserIDResult.Text = _CurrentUser.UserID.ToString();
+            lblUsernameResult.Text = _CurrentUser.Username;
+            lblIsActiveResult.Text = (_CurrentUser.IsActive ? "Yes" : "No");
+
             return true;
+        }
+
+        public bool LoadUserData(int UserID)
+        {
+            return LoadUserData(clsUser.FindUser(UserID));
         }
 
 

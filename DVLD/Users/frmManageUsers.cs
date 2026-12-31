@@ -187,11 +187,20 @@ namespace DVLD.Users
         private void tsmiShowDetails_Click(object sender, EventArgs e)
         {
 
-            if(dgvListUsers.CurrentRow != null)
+            if (dgvListUsers.CurrentRow != null)
             {
                 frmUserInfo frm = new frmUserInfo(Convert.ToInt32(dgvListUsers.CurrentRow.Cells[0].Value));
                 frm.ShowDialog();
                 _SetDataView();
+            }
+        }
+
+        private void tsmiChangePassword_Click(object sender, EventArgs e)
+        {
+            if (dgvListUsers.CurrentRow != null)
+            {
+                frmChangePassword frm = new frmChangePassword(Convert.ToInt32(dgvListUsers.CurrentRow.Cells[0].Value));
+                frm.ShowDialog();
             }
         }
     }

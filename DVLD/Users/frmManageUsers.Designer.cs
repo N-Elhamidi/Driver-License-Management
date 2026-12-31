@@ -148,7 +148,7 @@
             cmsUsers.ImageScalingSize = new Size(30, 30);
             cmsUsers.Items.AddRange(new ToolStripItem[] { tsmiShowDetails, tsmiAddNewUser, tsmiEdit, tsmiDelete, tsmiChangePassword });
             cmsUsers.Name = "cmsPeople";
-            cmsUsers.Size = new Size(199, 184);
+            cmsUsers.Size = new Size(199, 206);
             // 
             // tsmiShowDetails
             // 
@@ -156,6 +156,7 @@
             tsmiShowDetails.Name = "tsmiShowDetails";
             tsmiShowDetails.Size = new Size(198, 36);
             tsmiShowDetails.Text = "Show Details";
+            tsmiShowDetails.Click += tsmiShowDetails_Click;
             // 
             // tsmiAddNewUser
             // 
@@ -185,6 +186,7 @@
             tsmiChangePassword.Name = "tsmiChangePassword";
             tsmiChangePassword.Size = new Size(198, 36);
             tsmiChangePassword.Text = "Change Password";
+            tsmiChangePassword.Click += tsmiChangePassword_Click;
             // 
             // lblTotalRecordsResult
             // 
